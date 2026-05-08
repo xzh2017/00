@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 拖拽区域 -->
+    <div id="drag-bar"></div>
+
+    <!-- 模式标签 -->
+    <div id="mode-label">专注</div>
+
+    <!-- 进度环 + 计时器 -->
+    <div id="timer-container">
+      <svg id="progress-ring" viewBox="0 0 200 200">
+        <circle id="ring-bg" cx="100" cy="100" r="90"></circle>
+        <circle id="ring-progress" cx="100" cy="100" r="90"></circle>
+      </svg>
+      <div id="time-display">25:00</div>
+    </div>
+
+    <!-- 按钮组 -->
+    <div id="controls">
+      <button id="btn-start" class="ctrl-btn" title="开始" aria-label="开始">
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          <polygon points="5,3 19,12 5,21" fill="currentColor"/>
+        </svg>
+      </button>
+      <button id="btn-pause" class="ctrl-btn" title="暂停" aria-label="暂停">
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          <rect x="5" y="3" width="5" height="18" rx="1" fill="currentColor"/>
+          <rect x="14" y="3" width="5" height="18" rx="1" fill="currentColor"/>
+        </svg>
+      </button>
+      <button id="btn-reset" class="ctrl-btn" title="重置" aria-label="重置">
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          <path d="M12 4V1L8 5l4 4V6a6 6 0 11-6 6H4a8 8 0 108-8z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "pomodoro-timer",
+  "version": "1.0.0",
+  "description": "番茄钟桌面计时器",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "reinstall-electron": "set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/&& npm install electron@33.0.0 --save-dev --no-audit --no-fund"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

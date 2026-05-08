@@ -1,0 +1,155 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+#app {
+  width: 400px;
+  height: 520px;
+  background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#drag-bar {
+  width: 100%;
+  height: 36px;
+  -webkit-app-region: drag;
+  border-radius: 20px 20px 0 0;
+}
+
+#mode-label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #e94560;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  transition: color 0.4s ease;
+}
+
+#mode-label.break-mode {
+  color: #4ecca3;
+}
+
+#timer-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+#progress-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+#ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 6;
+}
+
+#ring-progress {
+  fill: none;
+  stroke: #e94560;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear, stroke 0.4s ease;
+}
+
+#ring-progress.break-ring {
+  stroke: #4ecca3;
+}
+
+#time-display {
+  font-size: 52px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 40px rgba(233, 69, 96, 0.3);
+  transition: text-shadow 0.4s ease;
+}
+
+#time-display.break-time {
+  text-shadow: 0 0 40px rgba(78, 204, 163, 0.3);
+}
+
+#controls {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.ctrl-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  -webkit-app-region: no-drag;
+  position: relative;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.95);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.ctrl-btn:disabled:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: none;
+}
+
+#btn-start {
+  border-color: rgba(233, 69, 96, 0.4);
+  background: rgba(233, 69, 96, 0.1);
+}
+
+#btn-start:hover {
+  border-color: rgba(233, 69, 96, 0.7);
+  background: rgba(233, 69, 96, 0.2);
+  box-shadow: 0 0 24px rgba(233, 69, 96, 0.3);
+}
+
+#btn-start svg {
+  margin-left: 3px;
+}
